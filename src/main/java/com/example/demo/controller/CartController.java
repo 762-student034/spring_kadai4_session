@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.SessionAttribute;
 
 import com.example.demo.item.Account;
 import com.example.demo.item.Cart;
+import com.example.demo.item.CartAccount;
 import com.example.demo.item.Item;
 
 @Controller
@@ -42,7 +43,7 @@ public class CartController {
     @PostMapping({"/login"})
     public String login(
     		@RequestParam String name) {
-    	Account cartAccount = new Account(name);
+    	CartAccount cartAccount = new CartAccount(name);
     	session.setAttribute("ACCOUNT", cartAccount);
         return "redirect:/cart";
     }

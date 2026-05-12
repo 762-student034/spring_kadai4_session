@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class PostUtil {
-	final String HttpsRegex = "(https?://[\\\\w./?=&%-]+)";	
+	final String HttpsRegex = "(https?://[A-Za-z0-9.-]+\\\\.[A-Za-z]{2,}(?:/[\\\\w./?=&%-]*)?)";	
 	
 	final String titleBlank = "タイトルを入力してください";
 	final String contentBlank = "内容を入力してください";

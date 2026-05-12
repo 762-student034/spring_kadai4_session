@@ -10,4 +10,8 @@ import lombok.Data;
 @SessionScope
 public class CartAccount {
 	private String name;
+	
+	public CartAccount(String name) {
+		this.name = name;
+	}
 }

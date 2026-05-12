@@ -9,9 +9,5 @@ import lombok.Data;
 @Data
 @SessionScope
 public class Account {
-	public Account(String name) {
-		this.name = name;
-	}
-
 	private String name;
 }
