@@ -32,8 +32,7 @@ public class PostUtil {
 	}
 	
 	public String autoURL(String input) {
-	    String regex = "(https?://[\\w./?=&%-]+)";
-	    Pattern p = Pattern.compile(regex);
+	    Pattern p = Pattern.compile(HttpsRegex);
 	    Matcher m = p.matcher(input);
 
 	    StringBuffer sb = new StringBuffer();
