@@ -33,11 +33,17 @@ public class CartController {
         return "cartLogin";
     }
     
+    @GetMapping({"/logout"})
+    public String logout(Model model) {
+    	session.invalidate();
+        return "cartLogin";
+    }
+    
     @PostMapping({"/login"})
     public String login(
     		@RequestParam String name) {
-    	Account account = new Account(name);
-    	session.setAttribute("ACCOUNT", account);
+    	Account cartAccount = new Account(name);
+    	session.setAttribute("ACCOUNT", cartAccount);
         return "redirect:/cart";
     }
     

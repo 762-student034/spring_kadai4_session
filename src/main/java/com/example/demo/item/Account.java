@@ -1,12 +1,17 @@
 package com.example.demo.item;
 
-import lombok.Getter;
+import org.springframework.stereotype.Component;
+import org.springframework.web.context.annotation.SessionScope;
 
-@Getter
+import lombok.Data;
+
+@Component
+@Data
+@SessionScope
 public class Account {
-	private String name;
-	
 	public Account(String name) {
 		this.name = name;
 	}
+
+	private String name;
 }

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>日記</title>
+</head>
+<body>
+	<h1>日記</h1>
+	こんにちは[[${@account.name}]]さん
+	
+	<div>
+		
+		<div style="color: red" th:each="errMsg:${errMsgList}">[[${errMsg}]]</div>
+	</div>
+	
+	<form action="/chap15/blog" method="post">
+		<p>
+			<input type="text" name="title" placeholder="タイトル">
+		</p>
+		<p>
+			気分<br>
+			<select name="mood">
+				<option value=1> 😃 </option>
+				<option value=2> 😆 </option>
+				<option value=3> 😂 </option>
+			</select>
+		</p>
+		
+		<p>
+			<textarea name="content" placeholder="内容"></textarea>
+		</p>
+		
+		<p>
+			<button>投稿する</button>
+		</p>
+	</form>
+	
+	<hr>
+	
+	<table style="width: 100%" border="1">
+		<tr>
+			<th>日時</th>
+			<th>タイトル</th>
+			<th>気分</th>
+			<th>内容</th>
+		</tr>
+		
+		<tr th:each="post: ${@postList.posts}">
+			<td>[[${post.createdAt}]]</td>
+			<td>[[${post.title}]]</td>
+			<td th:switch="${post.mood}">
+			    <span th:case="'1'">😃</span>
+			    <span th:case="'2'">😆</span>
+			    <span th:case="'3'">😂</span>
+			    <span th:case="*">UNKNOWN</span>
+			</td>
+			<td th:utext="${post.content}"></td>
+		</tr>
+	</table>
+	
+	<a href="/chap15/logout">すべてクリアする</a>
+</body>
+</html>
