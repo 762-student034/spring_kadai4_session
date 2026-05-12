@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.SessionAttribute;
 
-import com.example.demo.item.Account;
 import com.example.demo.item.Cart;
 import com.example.demo.item.CartAccount;
 import com.example.demo.item.Item;
@@ -44,15 +43,15 @@ public class CartController {
     public String login(
     		@RequestParam String name) {
     	CartAccount cartAccount = new CartAccount(name);
-    	session.setAttribute("ACCOUNT", cartAccount);
+    	session.setAttribute("CARTACCOUNT", cartAccount);
         return "redirect:/cart";
     }
     
     @GetMapping({"", "/"})
     public String showCart(
-            @SessionAttribute(name = "ACCOUNT", required = false) Account account,
+            @SessionAttribute(name = "CARTACCOUNT", required = false) CartAccount CartAccount,
     		Model model) {
-        model.addAttribute("ACCOUNT", account);
+        model.addAttribute("CARTACCOUNT", CartAccount);
         model.addAttribute("iList", cart.getIList());
 
         return "cart";
