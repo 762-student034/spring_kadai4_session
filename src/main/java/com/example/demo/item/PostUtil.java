@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class PostUtil {
-	final String HttpsRegex = "(https?://[A-Za-z0-9.-]+\\\\.[A-Za-z]{2,}(?:/[\\\\w./?=&%-]*)?)";	
+	final String HttpsRegex = "\\b((https?://)?(www\\.)?[A-Za-z0-9.-]+\\.[A-Za-z]{2,})(/[\\w./?=&%-]*)?";
 	
 	final String titleBlank = "タイトルを入力してください";
 	final String contentBlank = "内容を入力してください";
@@ -38,8 +38,13 @@ public class PostUtil {
 	    StringBuffer sb = new StringBuffer();
 
 	    while (m.find()) {
-	        String url = m.group();
-	        String link = "<a href=\"" + url + "\" target=\"_blank\">" + url + "</a>";
+	    	String url = m.group();
+	        
+	        String href = url.startsWith("http") ? url : "https://" + url;
+
+	        String link = "<a href=\"" + href + "\" target=\"_blank\" rel=\"noopener noreferrer\">" 
+	                        + url + "</a>";
+
 	        m.appendReplacement(sb, Matcher.quoteReplacement(link));
 	    }
 
